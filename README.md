@@ -44,6 +44,8 @@ npm run dev -- --port 3001
 
 ### Pixel Globe 추가 기능(해당 부분은 전부 AI 로 제작, 제 생각대로 안나왔습니다 퀄리티 너무 떨어짐 ㅠ)
 
+![Pixel Globe 실행 화면](./image.png)
+
 - `/pixel-globe` 경로에 CSS 3D 효과를 적용한 픽셀풍 지구본 화면 추가하였습니다
 - Seoul, Tokyo, London, New York, Paris, Toronto, Dubai, Singapore, Sydney, São Paulo 도시 핀을 선택할 수 있게 구성하였구요
 - 도시 핀은 실제 위도·경도 값을 기준으로 지구본 위에 배치하고
