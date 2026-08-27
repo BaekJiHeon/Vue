@@ -1,0 +1,62 @@
+{
+  "info": {
+    "name": "SKALA Vue - Axios API",
+    "description": "PDF 221~230쪽 실습용 OpenWeatherMap 및 JSONPlaceholder 요청 모음",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "openweather_api_key", "value": "" },
+    { "key": "city", "value": "Seoul" }
+  ],
+  "item": [
+    {
+      "name": "OpenWeather - Current Weather",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.openweathermap.org/data/2.5/weather?q={{city}}&appid={{openweather_api_key}}&units=metric&lang=kr",
+          "protocol": "https",
+          "host": ["api", "openweathermap", "org"],
+          "path": ["data", "2.5", "weather"],
+          "query": [
+            { "key": "q", "value": "{{city}}" },
+            { "key": "appid", "value": "{{openweather_api_key}}" },
+            { "key": "units", "value": "metric" },
+            { "key": "lang", "value": "kr" }
+          ]
+        }
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "exec": ["pm.test('status is 200', function () { pm.response.to.have.status(200); });", "pm.test('response has weather data', function () { pm.expect(pm.response.json()).to.have.property('main'); });"] }
+      }]
+    },
+    {
+      "name": "JSONPlaceholder - GET posts",
+      "request": { "method": "GET", "header": [], "url": "https://jsonplaceholder.typicode.com/posts?_limit=5" }
+    },
+    {
+      "name": "JSONPlaceholder - POST post",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"서울\",\n  \"body\": \"날씨 현황\",\n  \"userId\": 1\n}" },
+        "url": "https://jsonplaceholder.typicode.com/posts"
+      }
+    },
+    {
+      "name": "JSONPlaceholder - PUT post",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"수정 도시\",\n  \"body\": \"수정 현황\"\n}" },
+        "url": "https://jsonplaceholder.typicode.com/posts/1"
+      }
+    },
+    {
+      "name": "JSONPlaceholder - DELETE post",
+      "request": { "method": "DELETE", "header": [], "url": "https://jsonplaceholder.typicode.com/posts/1" }
+    }
+  ]
+}
