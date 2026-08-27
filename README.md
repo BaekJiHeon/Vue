@@ -1,4 +1,3 @@
-<img width="1429" height="821" alt="image" src="https://github.com/user-attachments/assets/f66c1209-935a-42b1-ba40-57a1e9d1110a" />
 # Vue Hands on 과제
 
 PDF의 Hands on 과제를 따라 하면서 만든 프로젝트임 Axios로 날씨 API를 연결하고,
